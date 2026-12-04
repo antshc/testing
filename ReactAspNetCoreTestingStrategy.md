@@ -29,6 +29,17 @@ Test each behavior at the lowest available layer that can reproduce the failure.
 - **Provider another team manages.** Agree on supported interactions and who runs verification. Publish versioned consumer contracts and have the provider team publish verification results. Use the broker's `can-i-deploy` check when both sides publish the versions and results that apply to the target environment.
 - **Provider verification unavailable.** Use the published specification to validate local fixtures and run focused checks against an available provider sandbox. Record which interactions were verified. A green WireMock suite verifies the consumer against configured responses. Provider compatibility needs evidence from the provider or sandbox.
 
+### Frameworks and provider hosting
+
+| Situation | Framework and setup |
+| --- | --- |
+| .NET consumer or provider | Use **PactNet with xUnit** to write consumer contracts or verify them against an ASP.NET Core provider. |
+| React or TypeScript consumer | Use **Pact JS (`@pact-foundation/pact`)** to exercise the API client. Use PactNet to verify the contract when the provider is ASP.NET Core. |
+| Provider managed by another team | Use Pact on both sides and share versioned contracts and verification results through **Pact Broker**. |
+| Provider-side verification unavailable | Validate WireMock.Net fixtures against the published OpenAPI specification or event schema. Use **xUnit and `HttpClient`** for focused compatibility checks against a provider sandbox when available. |
+
+Use LightBDD for backend API behavior scenarios. For PactNet HTTP provider verification, host the ASP.NET Core app on a real HTTP socket such as Kestrel. The verifier cannot reach the default in-memory `TestServer` used by `WebApplicationFactory`.
+
 ## Release evidence
 
 Publish one Allure report per release candidate from suites with compatible adapters. Each CI job uploads its `allure-results` folder, including attachments. Generate the report even if a test job fails, and group results by suite.
@@ -53,5 +64,5 @@ For small projects, the QA release checklist can be three items.
 - [Vitest Browser Mode](https://vitest.dev/guide/browser/), [Playwright projects](https://playwright.dev/docs/test-projects), and [Playwright API mocking](https://playwright.dev/docs/mock)
 - [LightBDD](https://github.com/LightBDD/LightBDD) and [ASP.NET Core integration tests](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests)
 - [WireMock.Net](https://wiremock.org/dotnet/), [Testcontainers for .NET](https://dotnet.testcontainers.org/modules/), and [LocalStack with the AWS SDK for .NET](https://docs.localstack.cloud/aws/connecting/aws-sdks/dotnet/)
-- [Contract testing guidelines](ContractTestsGuidlines.md) and [Pact provider verification](https://docs.pact.io/getting_started/verifying_pacts)
+- [Contract testing guidelines](ContractTestsGuidlines.md) and [Pact provider verification](https://docs.pact.io/getting_started/verifying_pacts), [PactNet](https://github.com/pact-foundation/pact-net), and [Pact JS](https://docs.pact.io/implementation_guides/javascript/readme)
 - [Allure Report generation](https://allurereport.org/docs/v3/generate-report/)
